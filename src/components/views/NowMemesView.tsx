@@ -190,11 +190,11 @@ export function NowMemesView() {
   const personalizedMemes = [
     {
       id: "m1",
-      tag: "SPENDING ALERT",
+      tag: "REEL SCENE 1 → 2",
       situation: `Food & Tea total: ${formatBDT(stats.foodSpent)}`,
-      top: "মাসের ৫ তারিখ: আমি কোটিপতি 😎",
-      bottom: "মাসের ২৫ তারিখ: মা, বিকাশ করো! 😭",
-      punchline: `With আজ কত? (৳${metrics.dailyLimitStart}/day), Day 25 looks just like Day 5.`,
+      top: "মাসের ৫ তারিখ: আজ সব আমার! 😎",
+      bottom: "মাসের ২৫ তারিখ: ভাই, টাকা শেষ কেন? 😭",
+      punchline: `টাকা কত আছে জানলেই হয় না — জানতে হয় আজ কত খরচ করা উচিত (৳${metrics.dailyLimitStart}/day).`,
       gradient: "from-[#2500D8] to-[#0D0924]",
     },
     {
@@ -203,7 +203,7 @@ export function NowMemesView() {
       situation: `Campus Tong & Cha logged: ${formatBDT(stats.teaSpent)}`,
       top: "চা খেতে খেতে একদিন",
       bottom: "নিজের ব্যাংক ব্যালেন্সই খেয়ে ফেলব! ☕",
-      punchline: "Tip: Skip just ৳10/day of tong snacks → +৳300/mo straight to Sajek!",
+      punchline: "Tip: Say “Cha 40 taka” in PRIME AI — auto-categorised in 1 second!",
       gradient: "from-[#4100FF] to-[#1E0B4B]",
     },
     {
@@ -212,16 +212,16 @@ export function NowMemesView() {
       situation: `Sajek Trip Goal is ${stats.sajekPct}% funded!`,
       top: "বন্ধুরা: চল সাজেক ঘুরতে যাই! ⛰️",
       bottom: "আমি: Sajek fund already ready! 💚",
-      punchline: "Auto-protected via Now Flexi DPS on Day 1.",
+      punchline: "Spend Smart. Save Better. Live Freely.",
       gradient: "from-[#11691C] to-[#0D0924]",
     },
     {
       id: "m4",
-      tag: "DAY 30 PLOT TWIST",
+      tag: "REEL SCENE 5 PAYOFF",
       situation: `Protected Rent + Wi-Fi + Savings: ${formatBDT(metrics.protectedTotal)}`,
-      top: "মা: হ্যালো, টাকা লাগবে নাকি?",
-      bottom: "আমি: না মা, এমনি ফোন দিলাম! 🥹",
-      punchline: "The ultimate Prime NOW graduation moment.",
+      top: "বন্ধু: দোস্ত, টাকা আছে তো? 🤔",
+      bottom: "আমি: এবার হিসাব করেই চলি! 💚",
+      punchline: "Prime NOW. আজ কত? জানো নিজের মতো। YOU BE YOU.",
       gradient: "from-[#2500D8] to-[#10391D]",
     },
   ];

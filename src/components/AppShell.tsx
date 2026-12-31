@@ -118,7 +118,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <p className="text-sm text-white/75 leading-relaxed">
-            Zero branches. Zero login wall. Pure Gen Z money clarity — tap inside the phone to test every live banking, AI, and meme feature.
+            <span className="font-bn text-[#78FF38] font-bold">“টাকা কত আছে, সেটা জানলেই হয় না। জানতে হয়, আজ কত খরচ করা উচিত।”</span>
+            <br />
+            <span className="text-xs font-extrabold text-white/90 mt-1 inline-block">
+              Spend Smart. Save Better. Live Freely.
+            </span>
           </p>
 
           <div className="rounded-3xl bg-white/10 border border-white/15 p-4 space-y-2.5 backdrop-blur-md">
@@ -215,10 +219,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <Sparkles className="w-3 h-3" /> PRIME NOW · GEN Z DEMO
                   </div>
                   <div className="font-bn text-6xl font-bold tracking-tight">আজ কত?</div>
-                  <p className="text-lg font-extrabold text-[#78FF38] mt-2">
-                    Welcome to your money era. ✨
+                  <p className="font-bn text-base font-bold text-[#78FF38] mt-2">
+                    জানো নিজের মতো।
                   </p>
-                  <p className="text-xs text-white/70 mt-4">No login · Tap anywhere</p>
+                  <p className="text-xs font-extrabold text-white/90 mt-2 tracking-wide">
+                    Know your money. Own your month.
+                  </p>
+                  <p className="text-[11px] font-extrabold text-[#78FF38] tracking-widest mt-1">
+                    YOU BE YOU.
+                  </p>
+                  <p className="text-[10px] text-white/60 mt-4">No login · Tap anywhere</p>
                 </motion.div>
               </motion.div>
             )}

@@ -40,11 +40,11 @@ export const MEME_TEMPLATES: MemeTemplate[] = [
   {
     id: "day5-vs-day25",
     name: "5 Tarikh vs 25 Tarikh",
-    defaultTop: "মাসের ৫ তারিখ: আমি কোটিপতি 😎",
-    defaultBottom: "মাসের ২৫ তারিখ: মা, বিকাশ করো! 😭",
+    defaultTop: "মাসের ৫ তারিখ: আজ সব আমার! 😎",
+    defaultBottom: "মাসের ২৫ তারিখ: ভাই, টাকা শেষ কেন? 😭",
     bgGradient: ["#2500D8", "#0D0924"],
     accent: "#78FF38",
-    badge: "CLASSIC HOSTEL LIFE",
+    badge: "REEL SCENE 1 → 2",
     artStyle: "split-compare",
   },
   {
@@ -69,12 +69,12 @@ export const MEME_TEMPLATES: MemeTemplate[] = [
   },
   {
     id: "ma-just-called",
-    name: "Day 30 Plot Twist",
-    defaultTop: "মা: হ্যালো, টাকা লাগবে নাকি?",
-    defaultBottom: "আমি: না মা, এমনি ফোন দিলাম! 💚",
+    name: "Hishab Korei Choli",
+    defaultTop: "বন্ধু: দোস্ত, টাকা আছে তো? 🤔",
+    defaultBottom: "আমি: এবার হিসাব করেই চলি! 💚",
     bgGradient: ["#2500D8", "#10391D"],
     accent: "#78FF38",
-    badge: "GROWTH ERA",
+    badge: "REEL SCENE 5 PAYOFF",
     artStyle: "phone-call",
   },
   {

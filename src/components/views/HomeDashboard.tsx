@@ -21,7 +21,8 @@ export function HomeDashboard() {
   const { state, metrics, setActiveSection, recordTransaction, showToast } = usePrimeNow();
   const [animatedNum, setAnimatedNum] = useState(0);
   const [tipIdx, setTipIdx] = useState(0);
-  const [storyModal, setStoryModal] = useState<null | "vibe" | "score" | "meme">(null);
+  const [storyModal, setStoryModal] = useState<null | "reel" | "vibe" | "score" | "meme">(null);
+  const [reelScene, setReelScene] = useState(0);
   const [memeLikes, setMemeLikes] = useState(214);
 
   const hide = state.settings.hideBalance;
@@ -97,12 +98,12 @@ export function HomeDashboard() {
       {/* 1. INSTAGRAM-STYLE GEN Z STORY RINGS */}
       <div className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
         {[
+          { id: "reel", label: "30s Reel 🎬", emoji: "🎬", onClick: () => { setReelScene(0); setStoryModal("reel"); } },
           { id: "vibe", label: "Vibe Check", emoji: "✨", onClick: () => setStoryModal("vibe") },
           { id: "score", label: `Score ${progressScore}`, emoji: "⚡", onClick: () => setStoryModal("score") },
           { id: "meme", label: "Meme ☕", emoji: "😂", onClick: () => setStoryModal("meme") },
           { id: "wrapped", label: "Wrapped", emoji: "🎧", onClick: () => setActiveSection("memes") },
           { id: "sajek", label: `Sajek ${sajekPct}%`, emoji: "⛰️", onClick: () => setActiveSection("savings") },
-          { id: "ai", label: "Voice AI", emoji: "🎙️", onClick: () => setActiveSection("ai") },
         ].map((st) => (
           <motion.button
             whileTap={{ scale: 0.92 }}
@@ -155,10 +156,13 @@ export function HomeDashboard() {
               >
                 {hide ? "৳•••" : `৳${animatedNum.toLocaleString("en-IN")}`}
               </motion.div>
-              <div className="text-[11px] text-white/80 font-semibold mt-1">
+              <div className="text-[11px] text-white/85 font-bn font-semibold mt-1.5 leading-snug">
                 {metrics.remainingToday >= 0
-                  ? "safe to spend today · rent protected 🔒"
-                  : `৳${Math.abs(metrics.remainingToday)} over today · tomorrow smoothed!`}
+                  ? "জানতে হয়, আজ কত খরচ করা উচিত ✨"
+                  : `৳${Math.abs(metrics.remainingToday)} over today · এবার হিসাব করেই চলি!`}
+              </div>
+              <div className="text-[10px] font-extrabold text-white/70 mt-0.5">
+                Spend Smart. Save Better. Live Freely.
               </div>
             </div>
 
@@ -344,7 +348,7 @@ export function HomeDashboard() {
           </span>
         </div>
         <p className="font-bn text-sm font-bold leading-snug">
-          “মাসের ৫ তারিখ: কোটিপতি 😎 → Prime NOW থাকলে ৩০ তারিখেও মা-কে বলবে: টাকা লাগবে না, এমনি ফোন দিলাম! 💚”
+          “মাসের ৫ তারিখ: আজ সব আমার! 😎 → ২৫ তারিখ: টাকা শেষ কেন? 😭 → Prime NOW থাকলে: এবার হিসাব করেই চলি! 💚”
         </p>
       </motion.button>
 
@@ -434,6 +438,104 @@ export function HomeDashboard() {
                   <X className="w-4 h-4" />
                 </button>
               </div>
+
+              {storyModal === "reel" && (() => {
+                const scenes = [
+                  {
+                    time: "SCENE 1 · 0–4s · THE RICH ERA",
+                    emoji: "💸",
+                    bn: "মাসের ৫ তারিখ… “আজ সব আমার!”",
+                    en: "৳10,000 credited! Coffee, treats, online shopping — energetic beat!",
+                    cta: null,
+                  },
+                  {
+                    time: "SCENE 2 · 4–9s · REALITY CHECK",
+                    emoji: "🎻",
+                    bn: "মাসের ২৫ তারিখ… “ভাই, মাস শেষ হওয়ার আগেই টাকা শেষ কেন?”",
+                    en: "Calendar flips 5 → 25. Wallet empty. Music stops — dramatic sad violin.",
+                    cta: null,
+                  },
+                  {
+                    time: "SCENE 3 · 9–14s · THE SOLUTION",
+                    emoji: "⚡",
+                    bn: "আজ কত? ৳133 — জানতে হয়, আজ কত খরচ করা উচিত।",
+                    en: "Prime NOW turns your monthly money into one crystal-clear daily number.",
+                    cta: { label: "Open আজ কত? Engine →", nav: "aaj-koto" as NavSection },
+                  },
+                  {
+                    time: "SCENE 4 · 14–23s · SMART MONEY",
+                    emoji: "🤖",
+                    bn: "“Cha 40 taka.” → PRIME AI + Analytics + Savings + NOW MEMES",
+                    en: "Spend Smart. Save Better. Live Freely.",
+                    cta: { label: "Try Voice AI (“Cha 40 taka”) →", nav: "ai" as NavSection },
+                  },
+                  {
+                    time: "SCENE 5 · 23–27s · THE PAYOFF",
+                    emoji: "😎",
+                    bn: "বন্ধু: “দোস্ত, টাকা আছে তো?” → “এবার হিসাব করেই চলি!”",
+                    en: "Zero month-end stress. Shows phone confidently. Everyone laughs!",
+                    cta: { label: "Open NOW MEMES →", nav: "memes" as NavSection },
+                  },
+                  {
+                    time: "SCENE 6 · 27–30s · BRAND ENDING",
+                    emoji: "💜",
+                    bn: "Prime NOW. আজ কত? জানো নিজের মতো।",
+                    en: "Know your money. Own your month. YOU BE YOU.",
+                    cta: null,
+                  },
+                ];
+                const sc = scenes[reelScene];
+                return (
+                  <div className="space-y-4 text-center py-1">
+                    <div className="flex gap-1">
+                      {scenes.map((_, i) => (
+                        <div
+                          key={i}
+                          className={`h-1 flex-1 rounded-full ${
+                            i <= reelScene ? "bg-[#78FF38]" : "bg-white/20"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="text-[10px] font-extrabold text-[#78FF38] tracking-wider">
+                      {sc.time}
+                    </div>
+                    <div className="text-4xl">{sc.emoji}</div>
+                    <div className="font-bn text-lg font-bold leading-snug">{sc.bn}</div>
+                    <p className="text-xs text-white/80 leading-relaxed">{sc.en}</p>
+                    {sc.cta && (
+                      <button
+                        onClick={() => {
+                          setStoryModal(null);
+                          setActiveSection(sc.cta!.nav);
+                        }}
+                        className="w-full py-2.5 rounded-2xl bg-[#78FF38] text-[#0D0924] font-extrabold text-xs"
+                      >
+                        {sc.cta.label}
+                      </button>
+                    )}
+                    <div className="flex gap-2 pt-1">
+                      <button
+                        disabled={reelScene === 0}
+                        onClick={() => setReelScene((s) => Math.max(0, s - 1))}
+                        className="flex-1 py-2 rounded-xl bg-white/15 disabled:opacity-35 text-xs font-extrabold"
+                      >
+                        ← Prev
+                      </button>
+                      <button
+                        onClick={() =>
+                          reelScene < scenes.length - 1
+                            ? setReelScene((s) => s + 1)
+                            : setStoryModal(null)
+                        }
+                        className="flex-1 py-2 rounded-xl bg-white/20 text-xs font-extrabold"
+                      >
+                        {reelScene < scenes.length - 1 ? "Next Scene →" : "Finish ✓"}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {storyModal === "vibe" && (
                 <div className="space-y-4 text-center py-2">
