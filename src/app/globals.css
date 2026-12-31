@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F5F3FF] text-[#0D0924] dark:bg-[#0D0924] dark:text-white antialiased selection:bg-[#78FF38] selection:text-[#0D0924];
+  }
+}
+
+.font-bn {
+  font-family: var(--font-bangla), "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+}
+
+.glass-card {
+  @apply bg-white/85 dark:bg-[#161138]/80 backdrop-blur-xl border border-[#2500D8]/10 dark:border-white/10 shadow-[0_8px_30px_rgba(13,9,36,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.35)];
+}
+
+.prime-gradient {
+  background: radial-gradient(circle at 15% 15%, #4100FF 0%, #2500D8 52%, #13064D 100%);
+}
+
+/* Custom Range Sliders */
+input[type="range"] {
+  accent-color: #78FF38;
+}
+
+/* Hide scrollbars nicely where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
