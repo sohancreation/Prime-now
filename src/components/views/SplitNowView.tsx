@@ -78,18 +78,16 @@ export function SplitNowView() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
-          SPLIT NOW · ZERO AWKWARD FRIEND REMINDERS
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
+          NO AWKWARD DHAR REMINDERS 🤝
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight mt-1">
-          Group Bills, Hostel Mess &amp; Hangout Splits
-        </h1>
+        <h1 className="text-xl font-extrabold tracking-tight">Split NOW Groups</h1>
       </div>
 
       {/* Group Selector Pills */}
-      <div className="flex flex-wrap gap-2.5">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         {state.splitGroups.map((g) => (
           <button
             key={g.id}
@@ -97,38 +95,38 @@ export function SplitNowView() {
               setActiveGroupId(g.id);
               setPaidBy(g.members[0] ?? "Nabila (You)");
             }}
-            className={`px-4 py-2.5 rounded-2xl text-sm font-extrabold inline-flex items-center gap-2 transition ${
+            className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition ${
               group?.id === g.id
                 ? "bg-[#2500D8] text-white shadow-glow"
                 : "glass-card hover:border-[#4100FF]"
             }`}
           >
             <span>{g.emoji}</span> {g.name}
-            <span className="text-[11px] opacity-75">({g.members.length})</span>
+            <span className="text-[10px] opacity-75">({g.members.length})</span>
           </button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Active Group Expenses + Balances */}
-        <div className="lg:col-span-7 space-y-5">
+      <div className="space-y-4">
+        {/* Active Group Expenses + Balances */}
+        <div className="space-y-4">
           {group && (
             <>
               {/* Who Owes Whom Summary */}
-              <div className="prime-gradient rounded-3xl p-6 text-white shadow-glow">
-                <div className="flex items-center justify-between mb-4">
+              <div className="prime-gradient rounded-[26px] p-5 text-white shadow-glow">
+                <div className="flex items-center justify-between mb-3">
                   <div>
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#78FF38]">
-                      NET GROUP BALANCES · {group.name}
+                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#78FF38]">
+                      NET BALANCES · {group.name}
                     </div>
-                    <div className="text-sm text-white/75 mt-0.5">
-                      Live tracking so friend loans never vanish
+                    <div className="text-xs text-white/75 mt-0.5">
+                      Friend IOUs tracked automatically
                     </div>
                   </div>
-                  <Users className="w-6 h-6 text-[#78FF38]" />
+                  <Users className="w-5 h-5 text-[#78FF38]" />
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   {group.members.map((m) => {
                     const bal = balances[m] ?? 0;
                     return (
@@ -179,7 +177,7 @@ export function SplitNowView() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="space-y-1.5">
                         {Object.entries(exp.shares).map(([member, share]) => {
                           const isSettled = exp.settledBy.includes(member);
                           return (
@@ -215,10 +213,10 @@ export function SplitNowView() {
           )}
         </div>
 
-        {/* Right: Add Shared Expense + Create Group */}
-        <div className="lg:col-span-5 space-y-5">
+        {/* Add Shared Expense + Create Group */}
+        <div className="space-y-4">
           {group && (
-            <form onSubmit={handleAddExpense} className="glass-card rounded-3xl p-6 space-y-4">
+            <form onSubmit={handleAddExpense} className="glass-card rounded-[26px] p-5 space-y-3.5">
               <h3 className="font-extrabold text-base">Add Bill to {group.name}</h3>
               <div>
                 <label className="text-xs font-bold text-slate-500">Bill Description</label>

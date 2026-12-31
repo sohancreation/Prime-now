@@ -123,10 +123,10 @@ export function RewardsView() {
   }, [state]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Level & Streak Hero */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-8 prime-gradient rounded-3xl p-6 sm:p-7 text-white relative overflow-hidden shadow-glow">
+      <div className="space-y-4">
+        <div className="prime-gradient rounded-[26px] p-5 text-white relative overflow-hidden shadow-glow">
           <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#78FF38]/20 blur-3xl pointer-events-none" />
           <div className="relative z-10 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -179,7 +179,7 @@ export function RewardsView() {
         </div>
 
         {/* Daily Streak Card */}
-        <div className="lg:col-span-4 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+        <div className="glass-card rounded-[26px] p-5 flex flex-col justify-between space-y-3.5">
           <div className="flex items-center justify-between">
             <div>
               <div className="text-xs font-extrabold uppercase text-slate-500">Daily Budget Streak</div>
@@ -232,7 +232,7 @@ export function RewardsView() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-2 gap-2.5">
           {badges.map((b) => (
             <div
               key={b.id}
@@ -260,9 +260,9 @@ export function RewardsView() {
       </div>
 
       {/* Weekly Challenges + Demo Leaderboard */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="space-y-4">
         {/* Weekly Challenges */}
-        <div className="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
+        <div className="glass-card rounded-[26px] p-5 space-y-3.5">
           <h2 className="text-lg font-extrabold flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-[#4100FF] dark:text-[#78FF38]" /> Weekly Habit Challenges
           </h2>
@@ -317,7 +317,7 @@ export function RewardsView() {
         </div>
 
         {/* Fictional Demo Leaderboard */}
-        <div className="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
+        <div className="glass-card rounded-[26px] p-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold flex items-center gap-2">
               <Crown className="w-5 h-5 text-amber-400" /> Habit Leaderboard (Demo)

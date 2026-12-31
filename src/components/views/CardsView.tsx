@@ -24,21 +24,21 @@ export function CardsView() {
   const txCountTowardWaiver = Math.min(24, 18 + state.transactions.length - 10);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
-          BANGLADESH’S FIRST NUMBERLESS MASTERCARD
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
+          ZERO-CVV FLEX 💳
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight mt-1">Card Control &amp; Zero-CVV Security</h1>
+        <h1 className="text-xl font-extrabold tracking-tight">Numberless Mastercard</h1>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Interactive 3D Numberless Card + Customization */}
-        <div className="lg:col-span-6 space-y-5">
+      <div className="space-y-4">
+        {/* Interactive 3D Numberless Card + Customization */}
+        <div className="space-y-3.5">
           <motion.div
-            whileHover={{ rotateY: 6, rotateX: -4, scale: 1.01 }}
-            transition={{ type: "spring", stiffness: 200, damping: 18 }}
-            className={`relative rounded-3xl p-6 sm:p-7 text-white bg-gradient-to-br border-2 shadow-2xl overflow-hidden aspect-[1.6/1] flex flex-col justify-between ${cardThemeClass} ${
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 220, damping: 18 }}
+            className={`relative rounded-[26px] p-5 text-white bg-gradient-to-br border-2 shadow-2xl overflow-hidden aspect-[1.6/1] flex flex-col justify-between ${cardThemeClass} ${
               card.frozen ? "grayscale opacity-75" : ""
             }`}
           >
@@ -125,7 +125,7 @@ export function CardsView() {
             <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#4100FF] dark:text-[#78FF38]" /> Personalize Your Physical Card
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-3">
               <div>
                 <label className="text-xs font-bold text-slate-500">Printed Name</label>
                 <input
@@ -162,8 +162,8 @@ export function CardsView() {
           </div>
         </div>
 
-        {/* Right: Security Controls, Limits & 24-TXN Fee Waiver */}
-        <div className="lg:col-span-6 space-y-5">
+        {/* Security Controls, Limits & 24-TXN Fee Waiver */}
+        <div className="space-y-4">
           {/* Card Fee Waiver Ring */}
           <div className="glass-card rounded-3xl p-5 flex items-center justify-between gap-4">
             <div>

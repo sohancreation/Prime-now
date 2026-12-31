@@ -105,14 +105,14 @@ export function PaymentsView() {
       />
 
       <div>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
-          PAYMENTS &amp; BANGLA QR · 39 LAKH+ SHOPS
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
+          BANGLA QR · 39 LAKH+ SHOPS ⚡
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight mt-1">Bills, Recharge &amp; Bangla QR</h1>
+        <h1 className="text-xl font-extrabold tracking-tight">Scan QR &amp; Pay Bills</h1>
       </div>
 
-      {/* 8-Service Selector Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+      {/* 4x2 Mobile Service Selector Grid */}
+      <div className="grid grid-cols-4 gap-2">
         {BILL_SERVICES.map((svc) => {
           const Icon = svc.icon;
           const active = selected.id === svc.id;
@@ -120,22 +120,22 @@ export function PaymentsView() {
             <button
               key={svc.id}
               onClick={() => handleSelectService(svc)}
-              className={`p-3 rounded-2xl flex flex-col items-center gap-2 text-center transition border ${
+              className={`p-2.5 rounded-2xl flex flex-col items-center gap-1.5 text-center transition border ${
                 active
-                  ? "bg-[#2500D8] text-white border-[#2500D8] shadow-glow"
+                  ? "bg-[#2500D8] text-white border-[#78FF38] shadow-glow"
                   : "glass-card hover:border-[#4100FF]"
               }`}
             >
-              <Icon className={`w-5 h-5 ${active ? "text-[#78FF38]" : "text-[#4100FF] dark:text-[#78FF38]"}`} />
-              <span className="text-xs font-extrabold leading-tight">{svc.label}</span>
+              <Icon className={`w-4 h-4 ${active ? "text-[#78FF38]" : "text-[#4100FF] dark:text-[#78FF38]"}`} />
+              <span className="text-[10px] font-extrabold leading-tight">{svc.label}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="space-y-4">
         {/* Interactive Bangla QR Scanner Viewfinder */}
-        <div className="lg:col-span-5 prime-gradient rounded-3xl p-6 text-white flex flex-col justify-between shadow-glow">
+        <div className="prime-gradient rounded-[26px] p-4 text-white flex flex-col justify-between shadow-glow">
           <div>
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs font-extrabold uppercase tracking-widest text-[#78FF38]">
@@ -164,7 +164,7 @@ export function PaymentsView() {
             <div className="text-[11px] font-extrabold uppercase tracking-wider text-white/70">
               1-Tap Demo Bangla QR Merchants
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {QR_MERCHANTS.map((m) => (
                 <button
                   key={m.name}
@@ -182,7 +182,7 @@ export function PaymentsView() {
         </div>
 
         {/* Bill / Recharge Payment Form */}
-        <form onSubmit={handlePaySubmit} className="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+        <form onSubmit={handlePaySubmit} className="glass-card rounded-[26px] p-4 space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xl font-extrabold">{selected.label}</h2>

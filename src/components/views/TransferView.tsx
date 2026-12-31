@@ -108,29 +108,29 @@ export function TransferView() {
         onConfirm={confirmPending}
       />
 
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="flex items-center justify-between gap-2">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
-            MONEY MOVEMENT · ZERO-FEE RAILS
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
+            ZERO-FEE RAILS 💸
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight mt-1">Send, Add &amp; Transfer Money</h1>
+          <h1 className="text-xl font-extrabold tracking-tight">Send &amp; Add Money</h1>
         </div>
-        <div className="glass-card rounded-2xl px-4 py-2 text-xs font-bold">
-          Available Spend Pool:{" "}
-          <span className="text-[#2500D8] dark:text-[#78FF38] text-sm font-extrabold">
+        <div className="glass-card rounded-2xl px-3 py-1.5 text-[11px] font-bold text-right">
+          <div className="text-[9px] text-slate-400 uppercase">Spend Pool</div>
+          <span className="text-[#2500D8] dark:text-[#78FF38] font-extrabold">
             {formatBDT(metrics.remainingSpendPool, hide)}
           </span>
         </div>
       </div>
 
-      {/* Mode Switch Tabs */}
-      <div className="flex flex-wrap gap-2">
+      {/* Horizontal Swipeable Mode Tabs */}
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
         {[
-          { id: "send" as TransferTab, label: "Send Money", icon: Send },
-          { id: "mfs" as TransferTab, label: "To bKash / Nagad", icon: Smartphone },
-          { id: "bank" as TransferTab, label: "Bank Transfer (NPSB)", icon: Building2 },
-          { id: "add" as TransferTab, label: "Add Money / Pull", icon: PlusCircle },
-          { id: "cashout" as TransferTab, label: "Cash Out (ATM)", icon: Banknote },
+          { id: "send" as TransferTab, label: "Send", icon: Send },
+          { id: "mfs" as TransferTab, label: "bKash/Nagad", icon: Smartphone },
+          { id: "bank" as TransferTab, label: "Bank NPSB", icon: Building2 },
+          { id: "add" as TransferTab, label: "Add Money", icon: PlusCircle },
+          { id: "cashout" as TransferTab, label: "ATM Out", icon: Banknote },
         ].map((t) => {
           const Icon = t.icon;
           const active = tab === t.id;
@@ -138,22 +138,22 @@ export function TransferView() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 transition ${
+              className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition ${
                 active
                   ? "bg-[#2500D8] text-white shadow-glow"
                   : "glass-card hover:border-[#4100FF]"
               }`}
             >
-              <Icon className={`w-4 h-4 ${active ? "text-[#78FF38]" : ""}`} />
+              <Icon className={`w-3.5 h-3.5 ${active ? "text-[#78FF38]" : ""}`} />
               {t.label}
             </button>
           );
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Transfer Form */}
-        <form onSubmit={initiate} className="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+      <div className="space-y-4">
+        {/* Transfer Form */}
+        <form onSubmit={initiate} className="glass-card rounded-[26px] p-4 space-y-4">
           {/* Saved Contacts (My Bennys) */}
           {tab !== "add" && tab !== "cashout" && (
             <div>
@@ -300,9 +300,9 @@ export function TransferView() {
           </button>
         </form>
 
-        {/* Right: "Basha Theke Taka" Shareable Parent Funding Card + Recent Transfers */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="prime-gradient rounded-3xl p-6 text-white shadow-glow">
+        {/* "Basha Theke Taka" Shareable Parent Funding Card + Recent Transfers */}
+        <div className="space-y-4">
+          <div className="prime-gradient rounded-[26px] p-5 text-white shadow-glow">
             <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#78FF38]">
               SHAREABLE PARENT FUNDING CARD
             </div>

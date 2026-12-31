@@ -339,37 +339,34 @@ export function NowMemesView() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Hero Banner */}
-      <div className="prime-gradient rounded-3xl p-6 text-white relative overflow-hidden shadow-glow">
-        <div className="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-[#78FF38]/20 blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#78FF38]/40 text-[#78FF38] text-xs font-extrabold mb-2">
-              <Laugh className="w-3.5 h-3.5" /> VIRAL GEN Z BANKING
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-bn">
-              NOW MEMES — টাকা শেষ, হাসি শেষ না!
-            </h1>
-            <p className="text-sm text-white/80 mt-1">
-              Personalized Bangladeshi money memes, 10 original student-life templates, Meme Wrapped, and XP challenges.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 text-xs font-extrabold">
-              Personality: <span className="text-[#78FF38]">{state.personality || "The Cha Enthusiast"}</span>
+      <div className="rounded-[26px] bg-gradient-to-br from-[#FF3B9A] via-[#4100FF] to-[#120646] p-4 text-white relative overflow-hidden shadow-glow">
+        <div className="relative z-10 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-[#78FF38] text-[10px] font-extrabold">
+              <Laugh className="w-3 h-3" /> GEN Z MEME BANK
+            </span>
+            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-black/25 text-[#78FF38]">
+              {state.personality || "Cha Enthusiast"}
             </span>
           </div>
+          <h1 className="text-xl font-extrabold tracking-tight font-bn">
+            NOW MEMES — টাকা শেষ, হাসি শেষ না! 😂
+          </h1>
+          <p className="text-[11px] text-white/85">
+            10 BD templates, PNG export, Spotify-style Wrapped &amp; XP challenges.
+          </p>
         </div>
       </div>
 
-      {/* Sub-Tabs */}
-      <div className="flex flex-wrap gap-2">
+      {/* Horizontal Swipeable Sub-Tabs */}
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
         {[
-          { id: "feed" as const, label: "For You & Meme of the Day", icon: Laugh },
-          { id: "generator" as const, label: "Meme Generator (10 Templates)", icon: Wand2 },
-          { id: "wrapped" as const, label: "Meme Wrapped & Quiz", icon: Sparkles },
-          { id: "challenges" as const, label: "Meme Challenges", icon: Trophy },
+          { id: "feed" as const, label: "For You 🔥", icon: Laugh },
+          { id: "generator" as const, label: "Studio (10)", icon: Wand2 },
+          { id: "wrapped" as const, label: "Wrapped & Quiz", icon: Sparkles },
+          { id: "challenges" as const, label: "Challenges", icon: Trophy },
         ].map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -377,13 +374,13 @@ export function NowMemesView() {
             <button
               key={item.id}
               onClick={() => setTab(item.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold shrink-0 transition ${
                 active
                   ? "bg-[#2500D8] text-white shadow-glow"
                   : "glass-card hover:border-[#4100FF]/40"
               }`}
             >
-              <Icon className={`w-4 h-4 ${active ? "text-[#78FF38]" : "text-[#4100FF] dark:text-[#78FF38]"}`} />
+              <Icon className={`w-3.5 h-3.5 ${active ? "text-[#78FF38]" : "text-[#4100FF] dark:text-[#78FF38]"}`} />
               {item.label}
             </button>
           );
@@ -392,46 +389,41 @@ export function NowMemesView() {
 
       {/* TAB 1: PERSONALIZED MEMES + MEME OF THE DAY */}
       {tab === "feed" && (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {/* Meme of the Day Spotlight */}
-          <div className="rounded-3xl bg-gradient-to-r from-[#2500D8] via-[#4100FF] to-[#11691C] p-6 text-white shadow-glow relative overflow-hidden">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#78FF38] text-[#0D0924] text-[11px] font-extrabold">
-                  <Flame className="w-3.5 h-3.5" /> MEME OF THE DAY · DHAKA EDITION
-                </span>
-                <p className="font-bn text-xl sm:text-2xl font-bold leading-snug">
-                  “৳১০,০০০ ক্যাশ-আউট করে ৳১৮৫ চার্জ দেখার পর আমার মুখ: 😐
-                  <br />
-                  Bangla QR দিয়ে ৳০ ফিতে চা খাওয়ার পর আমার মুখ: 😎☕”
-                </p>
-                <p className="text-xs text-white/80">
-                  Real talk: Skipping cash-out fees once a month buys 9 cups of campus cha!
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  onClick={() => setReactions((r) => ({ ...r, motd: (r.motd ?? 312) + 1 }))}
-                  className="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 font-extrabold text-sm transition"
-                >
-                  😂 {reactions.motd}
-                </button>
-                <button
-                  onClick={() =>
-                    shareMemeText(
-                      "৳১০,০০০ ক্যাশ-আউট করে ৳১৮৫ চার্জ না দিয়ে Prime NOW Bangla QR (৳০ ফি)! #PrimeNOW #AajKoto"
-                    )
-                  }
-                  className="px-4 py-2.5 rounded-2xl bg-[#78FF38] text-[#0D0924] font-extrabold text-xs flex items-center gap-1.5"
-                >
-                  <Share2 className="w-4 h-4" /> Share
-                </button>
-              </div>
+          <div className="rounded-[26px] bg-gradient-to-r from-[#2500D8] via-[#4100FF] to-[#11691C] p-4 text-white shadow-glow space-y-3">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#78FF38] text-[#0D0924] text-[10px] font-extrabold">
+                <Flame className="w-3 h-3" /> MEME OF THE DAY · DHAKA
+              </span>
+              <p className="font-bn text-base font-bold leading-snug">
+                “৳১০,০০০ ক্যাশ-আউট করে ৳১৮৫ চার্জ দেখার পর: 😐
+                <br />
+                Bangla QR দিয়ে ৳০ ফিতে চা খাওয়ার পর: 😎☕”
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setReactions((r) => ({ ...r, motd: (r.motd ?? 312) + 1 }))}
+                className="flex-1 py-2 rounded-xl bg-white/15 font-extrabold text-xs"
+              >
+                😂 {reactions.motd}
+              </button>
+              <button
+                onClick={() =>
+                  shareMemeText(
+                    "৳১০,০০০ ক্যাশ-আউট করে ৳১৮৫ চার্জ না দিয়ে Prime NOW Bangla QR (৳০ ফি)! #PrimeNOW #AajKoto"
+                  )
+                }
+                className="flex-1 py-2 rounded-xl bg-[#78FF38] text-[#0D0924] font-extrabold text-xs flex items-center justify-center gap-1.5"
+              >
+                <Share2 className="w-3.5 h-3.5" /> Share
+              </button>
             </div>
           </div>
 
-          {/* Personalized Meme Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Personalized Meme Cards Stack */}
+          <div className="space-y-3.5">
             {personalizedMemes.map((m) => (
               <div
                 key={m.id}
@@ -476,9 +468,9 @@ export function NowMemesView() {
 
       {/* TAB 2: MEME GENERATOR (10 ORIGINAL BANGLADESHI TEMPLATES) */}
       {tab === "generator" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Left: Template Picker & Controls */}
-          <div className="lg:col-span-6 glass-card rounded-3xl p-6 space-y-5">
+        <div className="space-y-4">
+          {/* Template Picker & Controls */}
+          <div className="glass-card rounded-[26px] p-4 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-extrabold">10 Student-Life Templates</h2>
@@ -546,8 +538,8 @@ export function NowMemesView() {
             </div>
           </div>
 
-          {/* Right: Live Meme Canvas Card Preview */}
-          <div className="lg:col-span-6 flex items-center justify-center">
+          {/* Live Meme Canvas Card Preview */}
+          <div className="flex items-center justify-center">
             <div
               style={{
                 background: `linear-gradient(135deg, ${selectedTpl.bgGradient[0]}, ${selectedTpl.bgGradient[1]})`,
@@ -591,9 +583,9 @@ export function NowMemesView() {
 
       {/* TAB 3: MEME WRAPPED & INTERACTIVE PERSONALITY QUIZ */}
       {tab === "wrapped" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="space-y-4">
           {/* Spotify-Wrapped Story Card */}
-          <div className="lg:col-span-7">
+          <div>
             <motion.div
               key={wrappedSlide}
               initial={{ opacity: 0, scale: 0.98 }}
@@ -657,7 +649,7 @@ export function NowMemesView() {
           </div>
 
           {/* Interactive Financial Personality Quiz */}
-          <div className="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div className="glass-card rounded-[26px] p-5 flex flex-col justify-between space-y-4">
             {!quizOpen ? (
               <div className="space-y-4 my-auto text-center py-4">
                 <div className="w-16 h-16 mx-auto rounded-3xl prime-gradient flex items-center justify-center shadow-glow">
@@ -715,7 +707,7 @@ export function NowMemesView() {
 
       {/* TAB 4: FINANCIAL MEME CHALLENGES */}
       {tab === "challenges" && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-3.5">
           {state.challenges.map((ch) => {
             const pct = Math.min(100, Math.round((ch.progress / ch.target) * 100));
             return (

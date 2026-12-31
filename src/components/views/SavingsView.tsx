@@ -57,27 +57,25 @@ export function SavingsView() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <div className="space-y-4">
+      <div className="space-y-2.5">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
-            WEALTH THAT GROWS WITH YOU
+          <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
+            FUTURE YOU VAULT ⛰️
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight mt-1">
-            Goals, Flexi DPS, FDR &amp; Sanchaypatra
-          </h1>
+          <h1 className="text-xl font-extrabold tracking-tight">Goals, Flexi DPS &amp; Wealth</h1>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
           {[
-            { id: "goals" as const, label: "Savings Goals" },
-            { id: "dps" as const, label: "Now Flexi DPS" },
-            { id: "fdr" as const, label: "Fixed Deposit (FDR)" },
+            { id: "goals" as const, label: "Goals 🎯" },
+            { id: "dps" as const, label: "Flexi DPS" },
+            { id: "fdr" as const, label: "FDR" },
             { id: "sanchaypatra" as const, label: "Sanchaypatra" },
           ].map((t) => (
             <button
               key={t.id}
               onClick={() => setSubTab(t.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+              className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold shrink-0 transition ${
                 subTab === t.id
                   ? "bg-[#2500D8] text-white shadow-glow"
                   : "glass-card hover:border-[#4100FF]"
@@ -91,8 +89,8 @@ export function SavingsView() {
 
       {/* GOALS TAB */}
       {subTab === "goals" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="space-y-4">
+          <div className="space-y-3">
             {state.goals.map((g) => {
               const Icon = GOAL_ICONS[g.icon] ?? Sparkles;
               const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
@@ -151,7 +149,7 @@ export function SavingsView() {
           </div>
 
           {/* Create New Goal Card */}
-          <form onSubmit={handleCreateGoal} className="lg:col-span-4 glass-card rounded-3xl p-6 space-y-4 h-fit">
+          <form onSubmit={handleCreateGoal} className="glass-card rounded-[26px] p-5 space-y-3.5">
             <div className="flex items-center gap-2 font-extrabold text-base">
               <Plus className="w-5 h-5 text-[#4100FF] dark:text-[#78FF38]" /> Create New Goal
             </div>
@@ -197,8 +195,8 @@ export function SavingsView() {
 
       {/* FLEXI DPS TAB */}
       {subTab === "dps" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+        <div className="space-y-4">
+          <div className="glass-card rounded-[26px] p-5 space-y-4">
             <h2 className="text-xl font-extrabold flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-[#78FF38]" /> Now Flexi DPS Simulator
             </h2>
@@ -239,7 +237,7 @@ export function SavingsView() {
                 ))}
               </div>
             </div>
-            <div className="rounded-2xl prime-gradient text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl prime-gradient text-white p-4 space-y-3">
               <div>
                 <div className="text-xs font-bold text-[#78FF38] uppercase">Estimated Maturity Value</div>
                 <div className="text-4xl font-extrabold mt-1">{formatBDT(dpsMaturity)}</div>
@@ -256,7 +254,7 @@ export function SavingsView() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 glass-card rounded-3xl p-6 space-y-3">
+          <div className="glass-card rounded-[26px] p-5 space-y-3">
             <h3 className="font-extrabold text-base">Your Active Demo DPS Accounts</h3>
             {state.dpsAccounts.map((d) => (
               <div key={d.id} className="p-4 rounded-2xl bg-[#F5F3FF] dark:bg-white/5 flex justify-between items-center">
@@ -277,8 +275,8 @@ export function SavingsView() {
 
       {/* FDR TAB */}
       {subTab === "fdr" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+        <div className="space-y-4">
+          <div className="glass-card rounded-[26px] p-5 space-y-4">
             <h2 className="text-xl font-extrabold">Instant Fixed Deposit (FDR from ৳1,000)</h2>
             <div>
               <div className="flex justify-between text-sm font-extrabold mb-2">
@@ -321,7 +319,7 @@ export function SavingsView() {
               </button>
             </div>
           </div>
-          <div className="lg:col-span-5 glass-card rounded-3xl p-6 space-y-3">
+          <div className="glass-card rounded-[26px] p-5 space-y-3">
             <h3 className="font-extrabold text-base">Active Demo FDRs</h3>
             {state.fdrAccounts.map((f) => (
               <div key={f.id} className="p-4 rounded-2xl bg-[#F5F3FF] dark:bg-white/5 flex justify-between">
@@ -361,7 +359,7 @@ export function SavingsView() {
             <strong>National Savings Certificates (Sanchaypatra)</strong> — letting graduates like Rafi invest from their phone without visiting a branch counter.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+          <div className="space-y-4">
             <div className="space-y-3">
               <div className="flex justify-between text-sm font-extrabold">
                 <span>Illustrative Investment</span>

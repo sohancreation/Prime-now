@@ -1,40 +1,37 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowDownLeft,
-  QrCode,
-  Send,
-  Users,
-  Bot,
-  Laugh,
   Sparkles,
-  ShieldCheck,
   Flame,
-  PiggyBank,
-  Plus,
   ChevronRight,
+  X,
+  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { usePrimeNow } from "@/context/PrimeNowContext";
 import { DAILY_TIPS } from "@/lib/demoData";
 import { formatBDT } from "@/lib/aiEngine";
+import { NavSection } from "@/types";
 
 export function HomeDashboard() {
   const { state, metrics, setActiveSection, recordTransaction, showToast } = usePrimeNow();
   const [animatedNum, setAnimatedNum] = useState(0);
   const [tipIdx, setTipIdx] = useState(0);
+  const [storyModal, setStoryModal] = useState<null | "vibe" | "score" | "meme">(null);
+  const [memeLikes, setMemeLikes] = useState(214);
 
   const hide = state.settings.hideBalance;
   const isBn = state.settings.language === "bn";
 
-  // Smooth number count-up animation for আজ কত?
+  // Smooth count-up animation for আজ কত?
   useEffect(() => {
     const target = Math.max(0, metrics.remainingToday);
     let current = 0;
-    const steps = 22;
+    const steps = 18;
     const inc = target / steps;
     const timer = setInterval(() => {
       current += inc;
@@ -44,7 +41,7 @@ export function HomeDashboard() {
       } else {
         setAnimatedNum(Math.round(current));
       }
-    }, 22);
+    }, 20);
     return () => clearInterval(timer);
   }, [metrics.remainingToday]);
 
@@ -52,19 +49,36 @@ export function HomeDashboard() {
     1,
     metrics.dailyLimitStart > 0 ? state.spentToday / metrics.dailyLimitStart : 0
   );
-  const ringCircumference = 2 * Math.PI * 56;
-  const ringOffset = ringCircumference * (1 - Math.max(0.06, 1 - spentRatio));
+  const ringCircumference = 2 * Math.PI * 38;
+  const ringOffset = ringCircumference * (1 - Math.max(0.08, 1 - spentRatio));
 
   const sajekGoal = state.goals[0];
   const sajekPct = sajekGoal ? Math.min(100, Math.round((sajekGoal.saved / sajekGoal.target) * 100)) : 70;
 
-  const quickSpendSim = (amt: number, label: string) => {
+  // Dynamic Gen Z Vibe Pill based on live daily spend
+  const vibeBadge =
+    state.spentToday === 0
+      ? "✨ MAIN CHARACTER ERA"
+      : state.spentToday <= metrics.dailyLimitStart
+      ? "😎 SMOOTH OPERATOR"
+      : "💅 TREAT YOURSELF ERA";
+
+  // Live Monthly Financial Progress Score (0–100) — non-penalizing!
+  const consistencyScore = state.spentToday <= metrics.dailyLimitStart ? 92 : 78;
+  const savingsScore = Math.min(100, Math.max(60, sajekPct + 14));
+  const adherenceScore = state.budget.rentAndMess > 0 ? 94 : 75;
+  const txRegularityScore = Math.min(100, 68 + state.transactions.length * 2);
+  const progressScore = Math.round(
+    (consistencyScore + savingsScore + adherenceScore + txRegularityScore) / 4
+  );
+
+  const quickStickerSpend = (amt: number, title: string, merchant: string, emoji: string) => {
     recordTransaction({
-      title: label,
-      merchant: amt === 90 ? "Campus Tong & Snacks" : "Dhanmondi Hangout",
+      title,
+      merchant,
       amount: amt,
       isCredit: false,
-      category: amt === 90 ? "Tea & Snacks" : "Food & Dining",
+      category: amt === 60 ? "Transport" : amt >= 180 ? "Food & Dining" : "Tea & Snacks",
       kind: "expense",
       channel: "Bangla QR",
     });
@@ -73,346 +87,449 @@ export function HomeDashboard() {
       Math.round((metrics.remainingSpendPool - amt) / Math.max(1, state.budget.remainingDays - 1))
     );
     showToast(
-      `Spent ৳${amt} (Simulated)`,
-      `Tomorrow's আজ কত? smoothly adjusted to ৳${newTomorrow}/day — no scolding!`
+      `${emoji} Logged ৳${amt} (${title})`,
+      `No guilt! Tomorrow's আজ কত? is now ৳${newTomorrow}/day.`
     );
   };
 
   return (
-    <div className="space-y-6">
-      {/* Top Hero Grid: Dominant আজ কত? Card + Account Overview */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        {/* HERO: আজ কত? Card */}
-        <div className="xl:col-span-7 prime-gradient rounded-3xl p-6 sm:p-7 text-white relative overflow-hidden shadow-glow">
-          <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#78FF38]/20 blur-3xl pointer-events-none" />
-          <div className="absolute -left-12 -bottom-24 w-64 h-64 rounded-full bg-[#4100FF]/40 blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#78FF38]/40 text-[#78FF38] text-xs font-extrabold tracking-wide mb-3">
-                <Sparkles className="w-3.5 h-3.5" /> ONE NUMBER FOR TODAY · {state.budget.remainingDays} DAYS LEFT
-              </div>
-
-              <div className="font-bn text-2xl sm:text-3xl font-bold text-white/90">আজ কত?</div>
-
-              <div className="flex items-baseline gap-3 mt-1">
-                <motion.div
-                  key={metrics.remainingToday}
-                  initial={{ scale: 0.92 }}
-                  animate={{ scale: 1 }}
-                  className="text-6xl sm:text-7xl font-extrabold tracking-tight text-[#78FF38] leading-none"
-                >
-                  {hide ? "৳•••" : `৳${animatedNum.toLocaleString("en-IN")}`}
-                </motion.div>
-                <span className="text-sm font-bold text-white/80">
-                  {metrics.remainingToday >= 0 ? "safe to spend today" : "over today's limit"}
-                </span>
-              </div>
-
-              <p className="text-xs sm:text-sm text-white/75 mt-3 max-w-md leading-relaxed">
-                {isBn
-                  ? "ভাড়া, বিল আর সাজেক ফান্ড আলাদা রাখা আছে। আজকের টাকাটা নিশ্চিন্তে খরচ করো!"
-                  : `Rent (${formatBDT(state.budget.rentAndMess, hide)}), Wi-Fi (${formatBDT(state.budget.phoneAndWifi, hide)}) & savings (${formatBDT(state.budget.savingsAllocation, hide)}) are already protected.`}
-              </p>
-
-              {/* Dynamic Interactive Simulator Buttons */}
-              <div className="mt-5 flex flex-wrap gap-2">
-                <button
-                  onClick={() => quickSpendSim(90, "Cha & Rickshaw (Demo)")}
-                  className="px-3.5 py-2 rounded-xl bg-[#78FF38] text-[#0D0924] text-xs font-extrabold hover:brightness-105 transition shadow-limeglow"
-                >
-                  Try Spend ৳90
-                </button>
-                <button
-                  onClick={() => quickSpendSim(400, "Friends Burger Treat (Demo)")}
-                  className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition"
-                >
-                  Try Spend ৳400
-                </button>
-                <button
-                  onClick={() => setActiveSection("aaj-koto")}
-                  className="px-3.5 py-2 rounded-xl bg-black/25 hover:bg-black/40 border border-white/15 text-[#78FF38] text-xs font-bold inline-flex items-center gap-1 transition"
-                >
-                  Adjust Plan <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Animated Circular Daily Ring */}
-            <div className="flex flex-col items-center justify-center shrink-0 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
-              <div className="relative w-32 h-32 flex items-center justify-center">
-                <svg className="w-32 h-32 -rotate-90" viewBox="0 0 132 132">
-                  <circle
-                    cx="66"
-                    cy="66"
-                    r="56"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.16)"
-                    strokeWidth="10"
-                  />
-                  <motion.circle
-                    cx="66"
-                    cy="66"
-                    r="56"
-                    fill="none"
-                    stroke={metrics.remainingToday < 0 ? "#FF5C7A" : "#78FF38"}
-                    strokeWidth="10"
-                    strokeLinecap="round"
-                    strokeDasharray={ringCircumference}
-                    initial={{ strokeDashoffset: ringCircumference }}
-                    animate={{ strokeDashoffset: ringOffset }}
-                    transition={{ duration: 0.75, ease: "easeOut" }}
-                  />
-                </svg>
-                <div className="absolute text-center">
-                  <div className="text-[10px] uppercase font-bold text-white/70">Tomorrow</div>
-                  <div className="text-xl font-extrabold text-white">
-                    {formatBDT(metrics.tomorrowLimit, hide)}
-                  </div>
-                  <div className="text-[10px] text-[#78FF38] font-bold">per day</div>
-                </div>
-              </div>
-              <div className="text-[11px] font-semibold text-white/80 mt-2">
-                Spent today: <strong className="text-white">{formatBDT(state.spentToday, hide)}</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Side: 4 Key Live Balance & Protection Cards */}
-        <div className="xl:col-span-5 grid grid-cols-2 gap-3.5">
-          <div className="glass-card rounded-3xl p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Balance</span>
-              <span className="w-8 h-8 rounded-xl bg-[#4100FF]/12 dark:bg-[#4100FF]/25 text-[#2500D8] dark:text-[#78FF38] flex items-center justify-center">
-                <TrendingUp className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="mt-3">
-              <div className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                {formatBDT(metrics.totalBalance, hide)}
-              </div>
-              <div className="text-[11px] text-emerald-600 dark:text-[#78FF38] font-bold mt-1">
-                Backed by Prime Bank licence
-              </div>
-            </div>
-          </div>
-
-          <div className="glass-card rounded-3xl p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Protected Money</span>
-              <span className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-[#78FF38] flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="mt-3">
-              <div className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                {formatBDT(metrics.protectedTotal, hide)}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-1">
-                Rent + Wi-Fi + Flexi DPS
-              </div>
-            </div>
-          </div>
-
-          <div className="glass-card rounded-3xl p-5 flex flex-col justify-between">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Monthly Spend Pool</span>
-              <span className="w-8 h-8 rounded-xl bg-[#4100FF]/12 text-[#4100FF] dark:text-indigo-300 flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="mt-3">
-              <div className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                {formatBDT(metrics.remainingSpendPool, hide)}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-1">
-                Across {state.budget.remainingDays} days remaining
-              </div>
-            </div>
-          </div>
-
-          <button
-            onClick={() => setActiveSection("savings")}
-            className="glass-card rounded-3xl p-5 flex flex-col justify-between text-left hover:border-[#78FF38] transition group"
+    <div className="space-y-4">
+      {/* 1. INSTAGRAM-STYLE GEN Z STORY RINGS */}
+      <div className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+        {[
+          { id: "vibe", label: "Vibe Check", emoji: "✨", onClick: () => setStoryModal("vibe") },
+          { id: "score", label: `Score ${progressScore}`, emoji: "⚡", onClick: () => setStoryModal("score") },
+          { id: "meme", label: "Meme ☕", emoji: "😂", onClick: () => setStoryModal("meme") },
+          { id: "wrapped", label: "Wrapped", emoji: "🎧", onClick: () => setActiveSection("memes") },
+          { id: "sajek", label: `Sajek ${sajekPct}%`, emoji: "⛰️", onClick: () => setActiveSection("savings") },
+          { id: "ai", label: "Voice AI", emoji: "🎙️", onClick: () => setActiveSection("ai") },
+        ].map((st) => (
+          <motion.button
+            whileTap={{ scale: 0.92 }}
+            key={st.id}
+            onClick={st.onClick}
+            className="flex flex-col items-center gap-1 shrink-0"
           >
-            <div className="flex items-center justify-between w-full">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">Sajek Goal</span>
-              <span className="w-8 h-8 rounded-xl bg-[#78FF38]/20 text-[#11691C] dark:text-[#78FF38] flex items-center justify-center">
-                <PiggyBank className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="mt-3 w-full">
-              <div className="flex items-baseline justify-between">
-                <span className="text-2xl font-extrabold">{sajekPct}%</span>
-                <span className="text-xs font-bold text-[#4100FF] dark:text-[#78FF38]">
-                  {formatBDT(sajekGoal?.saved ?? 4200, hide)}
-                </span>
-              </div>
-              <div className="h-2 rounded-full bg-slate-200 dark:bg-white/10 mt-2 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[#78FF38]"
-                  style={{ width: `${sajekPct}%` }}
-                />
+            <div className="w-[58px] h-[58px] rounded-full p-[2.5px] story-ring">
+              <div className="w-full h-full rounded-full bg-[#F5F3FF] dark:bg-[#0D0924] flex items-center justify-center text-2xl border-2 border-[#F5F3FF] dark:border-[#0B0720]">
+                {st.emoji}
               </div>
             </div>
-          </button>
-        </div>
+            <span className="text-[10px] font-extrabold text-slate-600 dark:text-slate-300">
+              {st.label}
+            </span>
+          </motion.button>
+        ))}
       </div>
 
-      {/* Quick Action Bar (bKash Simplicity × Revolut Polish) */}
-      <div className="glass-card rounded-3xl p-4">
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
-          {[
-            { id: "transfer" as const, label: "Send Money", bn: "টাকা পাঠান", icon: Send, accent: "bg-[#2500D8] text-white" },
-            { id: "payments" as const, label: "Bangla QR", bn: "বাংলা QR", icon: QrCode, accent: "bg-[#78FF38] text-[#0D0924]" },
-            { id: "transfer" as const, label: "Add Money", bn: "অ্যাড মানি", icon: Plus, accent: "bg-[#4100FF]/15 text-[#2500D8] dark:text-[#78FF38]" },
-            { id: "split" as const, label: "Split NOW", bn: "বিল স্প্লিট", icon: Users, accent: "bg-[#4100FF]/15 text-[#2500D8] dark:text-[#78FF38]" },
-            { id: "ai" as const, label: "PRIME AI", bn: "ভয়েস লগ", icon: Bot, accent: "bg-[#4100FF]/15 text-[#2500D8] dark:text-[#78FF38]" },
-            { id: "memes" as const, label: "NOW MEMES", bn: "মিম কার্ড", icon: Laugh, accent: "bg-pink-500/15 text-pink-600 dark:text-pink-400" },
-          ].map((act) => {
-            const Icon = act.icon;
-            return (
-              <button
-                key={act.label}
-                onClick={() => setActiveSection(act.id)}
-                className="flex flex-col items-center gap-2 p-3 rounded-2xl hover:bg-[#F5F3FF] dark:hover:bg-white/5 transition group"
-              >
-                <div
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105 ${act.accent}`}
-                >
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div className="text-xs font-extrabold">{isBn ? act.bn : act.label}</div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      {/* 2. HERO: আজ কত? ONE NUMBER FOR TODAY (GEN Z MOBILE CARD) */}
+      <div className="prime-gradient rounded-[30px] p-5 text-white relative overflow-hidden shadow-glow">
+        <div className="absolute -right-14 -top-14 w-44 h-44 rounded-full bg-[#78FF38]/25 blur-3xl pointer-events-none" />
+        <div className="absolute -left-10 -bottom-16 w-40 h-40 rounded-full bg-[#FF3B9A]/25 blur-3xl pointer-events-none" />
 
-      {/* Lower Split: Recent Activity + Daily Tip / Streak / Meme Pulse */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Recent Transactions */}
-        <div className="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h2 className="text-lg font-extrabold">Recent Activity</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Simulated student transactions · live balance updates
-              </p>
-            </div>
+        <div className="relative z-10 space-y-3.5">
+          {/* Top Vibe Pill + Remaining Days */}
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-[#78FF38]/40 text-[#78FF38] text-[10px] font-extrabold tracking-wide">
+              {vibeBadge}
+            </span>
             <button
-              onClick={() => setActiveSection("insights")}
-              className="text-xs font-extrabold text-[#4100FF] dark:text-[#78FF38] hover:underline"
+              onClick={() => setActiveSection("aaj-koto")}
+              className="text-[11px] font-extrabold text-white/80 hover:text-[#78FF38] flex items-center gap-0.5"
             >
-              View All &amp; Filters →
+              {state.budget.remainingDays}d left <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="space-y-2.5">
-            {state.transactions.slice(0, 6).map((tx) => (
-              <div
-                key={tx.id}
-                className="flex items-center justify-between p-3 rounded-2xl bg-[#F5F3FF]/70 dark:bg-white/5 hover:bg-[#F5F3FF] dark:hover:bg-white/10 transition"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                      tx.isCredit
-                        ? "bg-[#78FF38]/20 text-[#11691C] dark:text-[#78FF38]"
-                        : "bg-[#4100FF]/12 text-[#2500D8] dark:text-indigo-300"
-                    }`}
-                  >
-                    {tx.isCredit ? (
-                      <ArrowDownLeft className="w-5 h-5" />
-                    ) : (
-                      <ArrowUpRight className="w-5 h-5" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold truncate">{tx.title}</div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                      {tx.merchant} · <span className="font-semibold">{tx.channel}</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="text-right shrink-0 ml-3">
-                  <div
-                    className={`text-sm font-extrabold ${
-                      tx.isCredit ? "text-emerald-600 dark:text-[#78FF38]" : ""
-                    }`}
-                  >
-                    {tx.isCredit ? "+" : "–"}
-                    {formatBDT(tx.amount, hide)}
-                  </div>
-                  <div className="text-[10px] text-slate-400 font-semibold">{tx.category}</div>
-                </div>
+          {/* Dominant আজ কত? Number + Mini Progress Ring */}
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <div className="font-bn text-xl font-bold text-white/90 leading-none">
+                {isBn ? "আজ কত? (নিরাপদ খরচ)" : "আজ কত?"}
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Right Widgets: Daily Tip + Streak + Contextual Gen Z Meme */}
-        <div className="lg:col-span-5 space-y-4">
-          {/* Daily Tip */}
-          <div className="glass-card rounded-3xl p-5">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#4100FF] dark:text-[#78FF38]">
-                💡 Daily Money Tip · {DAILY_TIPS[tipIdx].tag}
-              </span>
-              <button
-                onClick={() => setTipIdx((tipIdx + 1) % DAILY_TIPS.length)}
-                className="text-xs font-bold text-slate-500 hover:text-[#4100FF] dark:hover:text-[#78FF38]"
+              <motion.div
+                key={metrics.remainingToday}
+                initial={{ scale: 0.92, opacity: 0.7 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="text-[52px] font-extrabold tracking-tight leading-none text-[#78FF38] mt-1"
               >
-                Next tip →
-              </button>
+                {hide ? "৳•••" : `৳${animatedNum.toLocaleString("en-IN")}`}
+              </motion.div>
+              <div className="text-[11px] text-white/80 font-semibold mt-1">
+                {metrics.remainingToday >= 0
+                  ? "safe to spend today · rent protected 🔒"
+                  : `৳${Math.abs(metrics.remainingToday)} over today · tomorrow smoothed!`}
+              </div>
             </div>
-            <p className={`text-sm leading-relaxed font-medium ${isBn ? "font-bn" : ""}`}>
-              {isBn ? DAILY_TIPS[tipIdx].bn : DAILY_TIPS[tipIdx].en}
-            </p>
+
+            {/* Compact Circular Ring */}
+            <div className="relative w-[92px] h-[92px] flex items-center justify-center shrink-0">
+              <svg className="w-full h-full -rotate-90" viewBox="0 0 92 92">
+                <circle
+                  cx="46"
+                  cy="46"
+                  r="38"
+                  stroke="rgba(255,255,255,0.16)"
+                  strokeWidth="8"
+                  fill="none"
+                />
+                <motion.circle
+                  cx="46"
+                  cy="46"
+                  r="38"
+                  stroke="#78FF38"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  fill="none"
+                  strokeDasharray={ringCircumference}
+                  animate={{ strokeDashoffset: ringOffset }}
+                  transition={{ duration: 0.6 }}
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-tight">
+                <span className="text-[8px] font-extrabold uppercase text-white/65">TOMORROW</span>
+                <span className="text-sm font-extrabold text-white">
+                  {formatBDT(metrics.tomorrowLimit, hide)}
+                </span>
+                <span className="text-[8px] text-[#78FF38] font-bold">/day</span>
+              </div>
+            </div>
           </div>
 
-          {/* Duolingo-Style Streak Banner */}
-          <button
-            onClick={() => setActiveSection("rewards")}
-            className="w-full rounded-3xl bg-[#151036] text-white p-5 border border-[#78FF38]/30 flex items-center justify-between text-left hover:border-[#78FF38] transition"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#78FF38] text-[#0D0924] flex items-center justify-center shadow-limeglow">
-                <Flame className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#78FF38]">
-                  {state.streakDays}-DAY CONSISTENCY STREAK
-                </div>
-                <div className="text-base font-extrabold mt-0.5">Level 3 · Smart Spender</div>
-                <div className="text-xs text-white/70">{state.xp} XP · 360 XP to Savings Master</div>
-              </div>
+          {/* 1-Tap Gen Z Dhaka Quick-Spend Stickers */}
+          <div className="pt-1">
+            <div className="text-[10px] font-extrabold uppercase tracking-wider text-white/65 mb-1.5">
+              Tap to simulate a quick spend (watch ৳ update live!)
             </div>
-            <ChevronRight className="w-5 h-5 text-[#78FF38]" />
-          </button>
-
-          {/* Contextual Meme Pulse */}
-          <div className="rounded-3xl bg-gradient-to-br from-[#2500D8] to-[#0D0924] text-white p-5 border border-white/10">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#78FF38]">
-                NOW MEMES · LIVE PULSE
-              </span>
-              <button
-                onClick={() => setActiveSection("memes")}
-                className="text-xs font-bold text-[#78FF38] hover:underline"
-              >
-                Open Meme Studio →
-              </button>
+            <div className="grid grid-cols-4 gap-1.5">
+              {[
+                { amt: 40, label: "Cha", emoji: "☕", merchant: "Campus Cha Tong" },
+                { amt: 60, label: "Rickshaw", emoji: "🛺", merchant: "Campus Gate" },
+                { amt: 90, label: "Snacks", emoji: "🥟", merchant: "Canteen Adda" },
+                { amt: 400, label: "Treat", emoji: "🍔", merchant: "Dhanmondi Café" },
+              ].map((s) => (
+                <motion.button
+                  whileTap={{ scale: 0.92 }}
+                  key={s.label}
+                  onClick={() => quickStickerSpend(s.amt, `${s.label} Spend`, s.merchant, s.emoji)}
+                  className="py-2 px-1 rounded-2xl bg-white/15 hover:bg-[#78FF38] hover:text-[#0D0924] border border-white/20 transition flex flex-col items-center leading-tight"
+                >
+                  <span className="text-sm">{s.emoji}</span>
+                  <span className="text-[10px] font-extrabold mt-0.5">৳{s.amt}</span>
+                </motion.button>
+              ))}
             </div>
-            <p className="font-bn text-lg font-bold leading-snug">
-              {state.spentToday > metrics.dailyLimitStart
-                ? "“আজকে বেশি খরচ হয়ে গেছে… কিন্তু চিন্তা নাই, Prime NOW কালকের প্ল্যান অ্যাডজাস্ট করে দিয়েছে!”"
-                : "“মাসের ৫ তারিখ: কোটিপতি 😎 · Prime NOW থাকলে ৩০ তারিখেও মা-কে বলবে: টাকা লাগবে না, এমনি ফোন দিলাম!”"}
-            </p>
           </div>
         </div>
       </div>
+
+      {/* 3. 2x2 SQUISHY BALANCE & GOAL TILES */}
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="glass-card rounded-[22px] p-3.5">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Total Balance
+          </div>
+          <div className="text-xl font-extrabold mt-0.5">{formatBDT(metrics.totalBalance, hide)}</div>
+          <div className="text-[10px] font-bold text-[#11691C] dark:text-[#78FF38] mt-0.5">
+            Prime Bank licence 🛡️
+          </div>
+        </div>
+
+        <div className="glass-card rounded-[22px] p-3.5">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Protected 🔒
+          </div>
+          <div className="text-xl font-extrabold mt-0.5">{formatBDT(metrics.protectedTotal, hide)}</div>
+          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5">
+            Rent + Wi-Fi + DPS
+          </div>
+        </div>
+
+        <div className="glass-card rounded-[22px] p-3.5">
+          <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Spend Pool
+          </div>
+          <div className="text-xl font-extrabold mt-0.5 text-[#2500D8] dark:text-[#78FF38]">
+            {formatBDT(metrics.remainingSpendPool, hide)}
+          </div>
+          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold mt-0.5">
+            Spent today: {formatBDT(state.spentToday, hide)}
+          </div>
+        </div>
+
+        <motion.button
+          whileTap={{ scale: 0.96 }}
+          onClick={() => setActiveSection("savings")}
+          className="glass-card rounded-[22px] p-3.5 text-left"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Sajek ⛰️
+            </span>
+            <span className="text-[11px] font-extrabold text-[#11691C] dark:text-[#78FF38]">
+              {sajekPct}%
+            </span>
+          </div>
+          <div className="text-xl font-extrabold mt-0.5">{formatBDT(sajekGoal?.saved ?? 4200, hide)}</div>
+          <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/10 mt-1.5 overflow-hidden">
+            <div style={{ width: `${sajekPct}%` }} className="h-full bg-[#78FF38] rounded-full" />
+          </div>
+        </motion.button>
+      </div>
+
+      {/* 4. APPNOW 4x2 MODULAR SUPER-APP GRID */}
+      <div className="glass-card rounded-[26px] p-3.5">
+        <div className="flex items-center justify-between px-1 mb-2.5">
+          <span className="text-xs font-extrabold">AppNow Quick Actions ⚡</span>
+          <span className="text-[10px] font-bold text-[#4100FF] dark:text-[#78FF38]">Zero Fees</span>
+        </div>
+        <div className="grid grid-cols-4 gap-2">
+          {[
+            { id: "transfer" as NavSection, label: "Send", emoji: "💸" },
+            { id: "payments" as NavSection, label: "QR/Bills", emoji: "📲" },
+            { id: "cards" as NavSection, label: "Card", emoji: "💳" },
+            { id: "savings" as NavSection, label: "Savings", emoji: "⛰️" },
+            { id: "split" as NavSection, label: "Split", emoji: "🤝" },
+            { id: "ai" as NavSection, label: "PRIME AI", emoji: "🤖" },
+            { id: "memes" as NavSection, label: "Memes", emoji: "😂" },
+            { id: "insights" as NavSection, label: "Charts", emoji: "📊" },
+          ].map((act) => (
+            <motion.button
+              whileTap={{ scale: 0.92 }}
+              key={act.id}
+              onClick={() => setActiveSection(act.id)}
+              className="py-2.5 px-1 rounded-2xl bg-[#F5F3FF] dark:bg-white/10 text-[#0D0924] dark:text-white hover:bg-[#4100FF]/15 dark:hover:bg-white/15 flex flex-col items-center gap-1 transition"
+            >
+              <span className="text-xl">{act.emoji}</span>
+              <span className="text-[10px] font-extrabold">{act.label}</span>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+
+      {/* 5. MONTHLY FINANCIAL PROGRESS SCORE BANNER (Tied to Slide 10!) */}
+      <motion.button
+        whileTap={{ scale: 0.98 }}
+        onClick={() => setStoryModal("score")}
+        className="w-full rounded-[24px] bg-gradient-to-r from-[#1A1047] via-[#2500D8] to-[#114222] p-4 text-white text-left flex items-center justify-between gap-3 border border-[#78FF38]/35 shadow-md"
+      >
+        <div className="space-y-0.5">
+          <div className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#78FF38] uppercase tracking-wider">
+            <TrendingUp className="w-3 h-3" /> MONTHLY PROGRESS SCORE
+          </div>
+          <div className="text-sm font-extrabold">
+            {progressScore}/100 · Smart Spender 🔥
+          </div>
+          <div className="text-[10px] text-white/75">
+            Fair habits score · Zero penalty for irregular income
+          </div>
+        </div>
+        <div className="w-12 h-12 rounded-2xl bg-[#78FF38] text-[#0D0924] font-extrabold text-lg flex items-center justify-center shrink-0">
+          {progressScore}
+        </div>
+      </motion.button>
+
+      {/* 6. GEN Z MEME PULSE CARD */}
+      <motion.button
+        whileTap={{ scale: 0.98 }}
+        onClick={() => setActiveSection("memes")}
+        className="w-full rounded-[24px] bg-gradient-to-br from-[#FF3B9A]/20 via-[#4100FF]/18 to-[#78FF38]/15 dark:from-[#FF3B9A]/20 dark:via-[#2500D8]/40 dark:to-[#0D0924] border border-[#FF3B9A]/30 p-4 text-left space-y-1.5"
+      >
+        <div className="flex items-center justify-between">
+          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FF3B9A] text-white">
+            NOW MEMES · LIVE VIBE
+          </span>
+          <span className="text-[10px] font-extrabold text-[#2500D8] dark:text-[#78FF38]">
+            Open Studio →
+          </span>
+        </div>
+        <p className="font-bn text-sm font-bold leading-snug">
+          “মাসের ৫ তারিখ: কোটিপতি 😎 → Prime NOW থাকলে ৩০ তারিখেও মা-কে বলবে: টাকা লাগবে না, এমনি ফোন দিলাম! 💚”
+        </p>
+      </motion.button>
+
+      {/* 7. DAILY TIP MINI PILL */}
+      <div className="glass-card rounded-[22px] p-3.5 space-y-1.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[10px] font-extrabold text-[#4100FF] dark:text-[#78FF38] uppercase">
+            💡 {DAILY_TIPS[tipIdx].tag}
+          </span>
+          <button
+            onClick={() => setTipIdx((i) => (i + 1) % DAILY_TIPS.length)}
+            className="text-[10px] font-extrabold text-slate-400 hover:text-[#78FF38]"
+          >
+            Next tip →
+          </button>
+        </div>
+        <p className={`text-xs leading-relaxed ${isBn ? "font-bn" : ""}`}>
+          {isBn ? DAILY_TIPS[tipIdx].bn : DAILY_TIPS[tipIdx].en}
+        </p>
+      </div>
+
+      {/* 8. RECENT ACTIVITY FEED */}
+      <div className="glass-card rounded-[24px] p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-extrabold">Recent Activity</h2>
+          <button
+            onClick={() => setActiveSection("insights")}
+            className="text-[11px] font-extrabold text-[#4100FF] dark:text-[#78FF38]"
+          >
+            See all →
+          </button>
+        </div>
+        <div className="space-y-2">
+          {state.transactions.slice(0, 4).map((tx) => (
+            <div
+              key={tx.id}
+              className="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-[#F5F3FF] dark:bg-white/5"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div
+                  className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center ${
+                    tx.isCredit
+                      ? "bg-[#78FF38]/20 text-[#11691C] dark:text-[#78FF38]"
+                      : "bg-[#4100FF]/12 dark:bg-white/10 text-[#2500D8] dark:text-white"
+                  }`}
+                >
+                  {tx.isCredit ? <ArrowDownLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs font-extrabold truncate">{tx.title}</div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                    {tx.merchant} · {tx.channel}
+                  </div>
+                </div>
+              </div>
+              <div
+                className={`text-xs font-extrabold shrink-0 ${
+                  tx.isCredit ? "text-emerald-600 dark:text-[#78FF38]" : ""
+                }`}
+              >
+                {tx.isCredit ? "+" : "–"}
+                {formatBDT(tx.amount, hide)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* INTERACTIVE STORY OVERLAY MODALS (Vibe Check / Monthly Progress Score / Daily Meme) */}
+      <AnimatePresence>
+        {storyModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="w-full max-w-[370px] rounded-[32px] prime-gradient text-white p-6 border border-[#78FF38]/40 shadow-2xl space-y-5 relative"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#78FF38] flex items-center gap-1">
+                  <Sparkles className="w-3.5 h-3.5" /> APPNOW STORY
+                </span>
+                <button
+                  onClick={() => setStoryModal(null)}
+                  className="p-1.5 rounded-full bg-white/15"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {storyModal === "vibe" && (
+                <div className="space-y-4 text-center py-2">
+                  <div className="text-4xl">✨</div>
+                  <div className="font-bn text-2xl font-bold">আজকের বাজেট ভাইব</div>
+                  <div className="text-5xl font-extrabold text-[#78FF38]">
+                    {formatBDT(Math.max(0, metrics.remainingToday), hide)}
+                  </div>
+                  <p className="text-xs text-white/80 leading-relaxed">
+                    Rent (৳{state.budget.rentAndMess.toLocaleString()}), Wi-Fi (৳{state.budget.phoneAndWifi.toLocaleString()}), and Sajek DPS (৳{state.budget.savingsAllocation.toLocaleString()}) are safely protected. Spend today guilt-free!
+                  </p>
+                  <button
+                    onClick={() => {
+                      setStoryModal(null);
+                      setActiveSection("aaj-koto");
+                    }}
+                    className="w-full py-3 rounded-2xl bg-[#78FF38] text-[#0D0924] font-extrabold text-xs"
+                  >
+                    Tweak My Monthly Plan →
+                  </button>
+                </div>
+              )}
+
+              {storyModal === "score" && (
+                <div className="space-y-4">
+                  <div className="text-center">
+                    <div className="text-5xl font-extrabold text-[#78FF38]">
+                      {progressScore}
+                      <span className="text-xl text-white/60">/100</span>
+                    </div>
+                    <div className="text-sm font-extrabold mt-1">
+                      Monthly Financial Progress Score
+                    </div>
+                    <div className="text-[11px] text-white/75 mt-0.5">
+                      Fair habit score · Zero penalty for irregular income
+                    </div>
+                  </div>
+                  <div className="space-y-2.5 text-xs">
+                    {[
+                      { label: "1. Spending Consistency", val: consistencyScore },
+                      { label: "2. Savings Progress", val: savingsScore },
+                      { label: "3. Budget Adherence", val: adherenceScore },
+                      { label: "4. Regular Transactions", val: txRegularityScore },
+                    ].map((p) => (
+                      <div key={p.label} className="space-y-1">
+                        <div className="flex justify-between font-bold">
+                          <span>{p.label}</span>
+                          <span className="text-[#78FF38]">{p.val}%</span>
+                        </div>
+                        <div className="h-2 rounded-full bg-white/15 overflow-hidden">
+                          <div style={{ width: `${p.val}%` }} className="h-full bg-[#78FF38] rounded-full" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="rounded-2xl bg-white/10 p-3 text-[11px] flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#78FF38] shrink-0" />
+                    <span>Opt-in supportive coaching only — never shame-based!</span>
+                  </div>
+                </div>
+              )}
+
+              {storyModal === "meme" && (
+                <div className="space-y-4 text-center py-2">
+                  <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FF3B9A] text-white text-[10px] font-extrabold">
+                    <Flame className="w-3 h-3" /> DHAKA MEME OF THE DAY
+                  </div>
+                  <div className="rounded-2xl bg-black/30 border border-white/15 p-4 font-bn space-y-2">
+                    <p className="text-lg font-bold">চা খেতে খেতে একদিন</p>
+                    <p className="text-lg font-bold text-[#78FF38]">
+                      নিজের ব্যাংক ব্যালেন্সই খেয়ে ফেলব! ☕😭
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => setMemeLikes((n) => n + 1)}
+                      className="flex-1 py-2.5 rounded-2xl bg-white/15 font-extrabold text-xs"
+                    >
+                      😂 Relatable ({memeLikes})
+                    </button>
+                    <button
+                      onClick={() => {
+                        setStoryModal(null);
+                        setActiveSection("memes");
+                      }}
+                      className="flex-1 py-2.5 rounded-2xl bg-[#78FF38] text-[#0D0924] font-extrabold text-xs"
+                    >
+                      Make My Own →
+                    </button>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

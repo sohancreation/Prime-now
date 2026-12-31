@@ -59,16 +59,16 @@ export function SettingsView() {
   );
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-4">
       <div>
-        <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#4100FF] dark:text-[#78FF38]">
-          <Settings className="w-4 h-4" /> PREFERENCES & DEMO CONTROLS
+        <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-[#4100FF] dark:text-[#78FF38]">
+          <Settings className="w-3.5 h-3.5" /> PREFERENCES &amp; DEMO CONTROLS
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Settings</h1>
+        <h1 className="text-xl font-extrabold tracking-tight">Settings ⚙️</h1>
       </div>
 
       {/* Profile Summary */}
-      <div className="prime-gradient rounded-3xl p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-glow">
+      <div className="prime-gradient rounded-[26px] p-5 text-white space-y-3 shadow-glow">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-[#78FF38] text-[#0D0924] font-extrabold text-xl flex items-center justify-center">
             NR
@@ -135,7 +135,7 @@ export function SettingsView() {
       </div>
 
       {/* Reset Demo Data */}
-      <div className="glass-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="glass-card rounded-[26px] p-5 space-y-3">
         <div>
           <h2 className="text-base font-extrabold">Reset Interactive Demo Data</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">

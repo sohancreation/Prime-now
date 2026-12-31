@@ -37,25 +37,20 @@ export function AajKotoView() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
-            THE CORE ENGINE · AUDITABLE ARITHMETIC
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">
-            <span className="font-bn text-[#4100FF] dark:text-[#78FF38]">আজ কত?</span> Interactive Budget Engine
-          </h1>
-        </div>
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#78FF38]/20 text-[#11691C] dark:text-[#78FF38] text-xs font-extrabold">
-          <Calculator className="w-4 h-4" /> Transparent Math · Zero AI Hallucination
-        </div>
+    <div className="space-y-4">
+      <div className="space-y-1">
+        <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#4100FF] dark:text-[#78FF38]">
+          CORE ENGINE · ZERO GUESSWORK 🧮
+        </span>
+        <h1 className="text-2xl font-extrabold tracking-tight">
+          <span className="font-bn text-[#4100FF] dark:text-[#78FF38]">আজ কত?</span> Planner
+        </h1>
       </div>
 
-      {/* Main Two-Column Engine */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Live Sliders */}
-        <div className="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+      {/* Main Mobile Vertical Stack */}
+      <div className="space-y-4">
+        {/* Live Sliders */}
+        <div className="glass-card rounded-[26px] p-4 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-extrabold text-base">
               <Sliders className="w-4 h-4 text-[#4100FF] dark:text-[#78FF38]" /> Customize Your Monthly Split
@@ -187,10 +182,10 @@ export function AajKotoView() {
           </div>
         </div>
 
-        {/* Right: Formula Breakdown + Dynamic What-If Simulator + Quick Log */}
-        <div className="lg:col-span-5 space-y-5">
+        {/* Formula Breakdown + Dynamic What-If Simulator + Quick Log */}
+        <div className="space-y-4">
           {/* Live Result Card */}
-          <div className="prime-gradient rounded-3xl p-6 text-white shadow-glow">
+          <div className="prime-gradient rounded-[26px] p-5 text-white shadow-glow">
             <div className="text-xs font-extrabold uppercase tracking-wider text-[#78FF38] flex items-center gap-1.5">
               <Info className="w-4 h-4" /> HOW YOUR NUMBER IS CALCULATED
             </div>
@@ -325,6 +320,7 @@ export function AajKotoView() {
             <span>Emergency? Protected money stays in your same account — unlock in 1 tap anytime.</span>
           </div>
           <div className="hidden">
+            <Calculator />
             <CheckCircle2 />
           </div>
         </div>

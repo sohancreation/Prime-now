@@ -141,21 +141,21 @@ export function InsightsView() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-2">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#4100FF] dark:text-[#78FF38]">
-            <BarChart3 className="w-4 h-4" /> LIVE FINANCIAL ANALYTICS
+          <div className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#4100FF] dark:text-[#78FF38]">
+            <BarChart3 className="w-3.5 h-3.5" /> LIVE ANALYTICS 📊
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Financial Insights</h1>
+          <h1 className="text-xl font-extrabold tracking-tight">Financial Insights</h1>
         </div>
         <div className="inline-flex rounded-2xl bg-white dark:bg-white/10 p-1 border border-black/5 dark:border-white/10">
           {(["daily", "weekly", "monthly"] as const).map((r) => (
             <button
               key={r}
               onClick={() => setRange(r)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold capitalize transition ${
+              className={`px-2.5 py-1 rounded-xl text-[11px] font-extrabold capitalize transition ${
                 range === r ? "bg-[#2500D8] text-white" : "text-slate-500 dark:text-slate-300"
               }`}
             >
@@ -166,8 +166,8 @@ export function InsightsView() {
       </div>
 
       {/* Row 1: Spend Area Chart + Category Donut */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6">
+      <div className="space-y-4">
+        <div className="glass-card rounded-[26px] p-4">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-extrabold capitalize">{range} Expenditure vs. Safe Limit</h2>
@@ -226,7 +226,7 @@ export function InsightsView() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+        <div className="glass-card rounded-[26px] p-4 flex flex-col justify-between">
           <div>
             <h2 className="text-base font-extrabold">Category-Wise Spending</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -282,8 +282,8 @@ export function InsightsView() {
       </div>
 
       {/* Row 2: Income vs Expenses + Savings Growth + Budget Utilization */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-4 glass-card rounded-3xl p-5">
+      <div className="space-y-4">
+        <div className="glass-card rounded-[26px] p-4">
           <h2 className="text-base font-extrabold mb-1">Income vs. Expenses</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Monthly BDT inflow vs outflow</p>
           <div className="h-52 w-full">
@@ -309,7 +309,7 @@ export function InsightsView() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 glass-card rounded-3xl p-5">
+        <div className="glass-card rounded-[26px] p-4">
           <h2 className="text-base font-extrabold mb-1">Cumulative Savings Growth</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">Flexi DPS + Goal vaults combined</p>
           <div className="h-52 w-full">
@@ -341,7 +341,7 @@ export function InsightsView() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 glass-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+        <div className="glass-card rounded-[26px] p-4 flex flex-col justify-between space-y-3">
           <div>
             <h2 className="text-base font-extrabold">Budget Utilization</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">Live split of your monthly taka</p>
@@ -368,18 +368,18 @@ export function InsightsView() {
       </div>
 
       {/* Full Filterable Transaction History */}
-      <div className="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="glass-card rounded-[26px] p-4 space-y-3.5">
+        <div className="space-y-2.5">
           <div>
-            <h2 className="text-lg font-extrabold flex items-center gap-2">
-              <Filter className="w-4 h-4 text-[#4100FF] dark:text-[#78FF38]" /> Transaction History (Simulated)
+            <h2 className="text-base font-extrabold flex items-center gap-2">
+              <Filter className="w-4 h-4 text-[#4100FF] dark:text-[#78FF38]" /> Transaction History
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Showing {filteredTx.length} of {state.transactions.length} transactions
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Showing {filteredTx.length} of {state.transactions.length} simulated logs
             </p>
           </div>
 
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={txSearch}

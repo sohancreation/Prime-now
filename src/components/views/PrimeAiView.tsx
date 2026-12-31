@@ -337,40 +337,31 @@ export function PrimeAiView() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header Banner */}
-      <div className="prime-gradient rounded-3xl p-6 text-white relative overflow-hidden shadow-glow">
-        <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#78FF38]/20 blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#78FF38]/40 text-[#78FF38] text-xs font-extrabold mb-2">
-              <Bot className="w-3.5 h-3.5" /> PRIME AI · BANGLISH FINANCIAL COMPANION
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Speak Banglish. Understand your money.
-            </h1>
-            <p className="text-sm text-white/80 mt-1 max-w-2xl">
-              Log cash expenses in Bangla or Banglish, ask real-time affordability questions, scan group receipts, and get judgment-free coaching.
-            </p>
+      <div className="prime-gradient rounded-[26px] p-4 text-white relative overflow-hidden shadow-glow">
+        <div className="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-[#78FF38]/20 blur-2xl pointer-events-none" />
+        <div className="relative z-10 space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/12 border border-[#78FF38]/40 text-[#78FF38] text-[10px] font-extrabold">
+            <Bot className="w-3 h-3" /> PRIME AI · BANGLISH BUDDY 🤖
           </div>
-          <div className="shrink-0 rounded-2xl bg-white/10 border border-white/15 px-4 py-3 text-xs space-y-1">
-            <div className="flex items-center gap-1.5 font-extrabold text-[#78FF38]">
-              <ShieldCheck className="w-4 h-4" /> Zero-Hallucination Math
-            </div>
-            <div className="text-white/80">
-              AI parses & coaches · <span className="font-bn font-bold">আজ কত?</span> ledger stays 100% deterministic.
-            </div>
+          <h1 className="text-xl font-extrabold tracking-tight leading-snug">
+            Speak Banglish. Own your month.
+          </h1>
+          <div className="flex items-center gap-1.5 text-[10px] font-bold text-[#78FF38]">
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>Read-only AI · আজ কত? ledger math stays 100% exact</span>
           </div>
         </div>
       </div>
 
-      {/* Sub-Tabs */}
-      <div className="flex flex-wrap gap-2">
+      {/* Horizontal Swipeable Sub-Tabs */}
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
         {[
-          { id: "voice" as const, label: "Banglish Voice Log", icon: Mic },
-          { id: "chat" as const, label: "AI Financial Chat", icon: Bot },
-          { id: "analysis" as const, label: "Spending Coach", icon: TrendingUp },
-          { id: "receipt" as const, label: "AI Receipt Scanner", icon: Receipt },
+          { id: "voice" as const, label: "Voice Log", icon: Mic },
+          { id: "chat" as const, label: "AI Chat", icon: Bot },
+          { id: "analysis" as const, label: "Coach", icon: TrendingUp },
+          { id: "receipt" as const, label: "Scan Bill", icon: Receipt },
         ].map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -378,13 +369,13 @@ export function PrimeAiView() {
             <button
               key={item.id}
               onClick={() => setTab(item.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold shrink-0 transition ${
                 active
                   ? "bg-[#2500D8] text-white shadow-glow"
                   : "glass-card hover:border-[#4100FF]/40"
               }`}
             >
-              <Icon className={`w-4 h-4 ${active ? "text-[#78FF38]" : "text-[#4100FF] dark:text-[#78FF38]"}`} />
+              <Icon className={`w-3.5 h-3.5 ${active ? "text-[#78FF38]" : "text-[#4100FF] dark:text-[#78FF38]"}`} />
               {item.label}
             </button>
           );
@@ -393,8 +384,8 @@ export function PrimeAiView() {
 
       {/* TAB 1: BANGLISH VOICE & TEXT EXPENSE LOGGER */}
       {tab === "voice" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 glass-card rounded-3xl p-6 space-y-5">
+        <div className="space-y-4">
+          <div className="glass-card rounded-[26px] p-4 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-extrabold">Banglish Voice & Quick Text Logger</h2>
@@ -423,7 +414,7 @@ export function PrimeAiView() {
             </div>
 
             {/* Big Mic Button + Input */}
-            <div className="flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex flex-col items-center gap-3">
               <button
                 onClick={toggleMic}
                 className={`w-20 h-20 rounded-full shrink-0 flex items-center justify-center transition-all shadow-lg ${
@@ -480,7 +471,7 @@ export function PrimeAiView() {
           </div>
 
           {/* Live AI Extraction & Editable Confirmation Card */}
-          <div className="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div className="glass-card rounded-[26px] p-4 flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#4100FF] dark:text-[#78FF38]">
@@ -635,8 +626,8 @@ export function PrimeAiView() {
 
       {/* TAB 3: AI SPENDING ANALYSIS & COACH */}
       {tab === "analysis" && (
-        <div className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="space-y-4">
+          <div className="space-y-3">
             <div className="glass-card rounded-3xl p-5">
               <div className="text-xs font-extrabold uppercase text-slate-500">Highest Variable Category</div>
               <div className="text-2xl font-extrabold mt-1 text-[#2500D8] dark:text-[#78FF38]">
@@ -675,7 +666,7 @@ export function PrimeAiView() {
               <h2 className="text-lg font-extrabold">Your Friendly AI Financial Coach</h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-3">
               <div className="rounded-2xl bg-[#F5F3FF] dark:bg-white/5 p-5 border border-[#2500D8]/10 dark:border-white/10 space-y-3">
                 <div className="flex items-center gap-2 text-sm font-extrabold">
                   <Coffee className="w-4 h-4 text-[#4100FF] dark:text-[#78FF38]" /> The ৳10 Cha Micro-Hack
@@ -714,8 +705,8 @@ export function PrimeAiView() {
 
       {/* TAB 4: AI RECEIPT SCANNER */}
       {tab === "receipt" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
+        <div className="space-y-4">
+          <div className="glass-card rounded-[26px] p-4 space-y-4">
             <h2 className="text-lg font-extrabold">Upload or Pick a Receipt</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Simulated AI OCR extracts merchant, line items, and total so you can split with friends in 1 tap.
@@ -759,7 +750,7 @@ export function PrimeAiView() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div className="glass-card rounded-[26px] p-4 flex flex-col justify-between space-y-4">
             {scanning ? (
               <div className="py-16 flex flex-col items-center justify-center text-center space-y-4">
                 <div className="w-16 h-16 rounded-2xl prime-gradient flex items-center justify-center animate-bounce">
@@ -806,7 +797,7 @@ export function PrimeAiView() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-2.5">
                   <button
                     onClick={sendReceiptToSplit}
                     className="py-3 rounded-2xl bg-[#78FF38] text-[#0D0924] font-extrabold text-sm flex items-center justify-center gap-2 hover:brightness-105 transition"
